@@ -1,0 +1,17 @@
+"""Fine-tune YOLO on civic issues.
+
+1. Collect/label images (Roboflow, CVAT or Label Studio) with 3 classes:
+   0 pothole, 1 broken_streetlight, 2 garbage_overflow
+   Public starting points: RDD2022 / Pothole Detection datasets for potholes,
+   TACO / TrashNet-style datasets for garbage; photograph streetlights locally.
+2. Lay out the data as in data.yaml, then:  python train_yolo.py
+3. Best weights are copied to weights/civic_yolo.pt, which the API loads on startup.
+"""
+import shutil
+
+from ultralytics import YOLO
+
+model = YOLO("yolov8s.pt")
+model.train(data="data.yaml", epochs=80, imgsz=640, batch=16, patience=15, project="runs", name="civic")
+shutil.copy("runs/civic/weights/best.pt", "weights/civic_yolo.pt")
+print("Saved weights/civic_yolo.pt")

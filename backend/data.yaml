@@ -1,0 +1,7 @@
+path: dataset
+train: images/train
+val: images/val
+names:
+  0: pothole
+  1: broken_streetlight
+  2: garbage_overflow
