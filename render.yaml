@@ -14,7 +14,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://your-frontend.vercel.app
+        value: https://civic-reporter-azure.vercel.app,https://civic-reporter-surjyosc-afks-projects.vercel.app
       - key: YOLO_WEIGHTS
         value: weights/civic_yolo.pt
 
